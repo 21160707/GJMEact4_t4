@@ -1,0 +1,25 @@
+info:
+  name: Login
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://217.15.171.252/api/login
+  headers:
+    - name: Authorization
+      value: Bearer 2|tEqX3kYeWXOUYxBctLkEdtNe2EDw7KLTM2d8Ulpkf2f99771
+  body:
+    type: json
+    data: |-
+      {
+        "email": "gerardo@example.com",
+        "password": "12345678"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
