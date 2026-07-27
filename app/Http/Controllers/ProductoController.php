@@ -18,21 +18,21 @@ class ProductoController extends Controller
 
     // Crear producto
     public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'descripcion' => 'required|string',
-            'precio' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0',
-        ]);
+{
+    $validated = $request->validate([
+        'nombre' => 'required|string|max:255',
+        'descripcion' => 'required|string',
+        'precio' => 'required|numeric|min:0',
+        'stock' => 'required|integer|min:0',
+    ]);
 
-        $producto = Producto::create($validated);
+    $producto = Producto::create($validated);
 
-        return response()->json([
-            'message' => 'Producto creado correctamente',
-            'data' => new ProductoResource($producto)
-        ], 201);
-    }
+    return response()->json([
+        'message' => 'Producto creado correctamente',
+        'data' => $producto
+    ], 201);
+}
 
     // Mostrar un producto
     public function show(Producto $producto)
